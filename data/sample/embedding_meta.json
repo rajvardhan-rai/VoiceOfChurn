@@ -1,0 +1,6 @@
+{
+  "backend": "fastembed:BAAI/bge-small-en-v1.5",
+  "n_docs": 4715,
+  "first_id": "1291551",
+  "last_id": "6674690"
+}

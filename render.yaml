@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: voiceofchurn-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    dockerCommand: sh -c "uvicorn voiceofchurn.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"
+    envVars:
+      - key: VOICEOFCHURN_LLM_PROVIDER
+        value: auto
+      - key: VOICEOFCHURN_EMBEDDING_BACKEND
+        value: lsa
+      - key: GEMINI_MODEL
+        value: gemini-flash-lite-latest
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: voiceofchurn-ui
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /_stcore/health
+    dockerCommand: sh -c "streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port ${PORT:-8501} --server.headless true"
+    envVars:
+      - key: VOICEOFCHURN_API_URL
+        fromService:
+          type: web
+          name: voiceofchurn-api
+          property: hostport
+      - key: VOICEOFCHURN_LLM_PROVIDER
+        value: auto
+      - key: VOICEOFCHURN_EMBEDDING_BACKEND
+        value: lsa
+      - key: GEMINI_MODEL
+        value: gemini-flash-lite-latest
+      - key: GEMINI_API_KEY
+        sync: false

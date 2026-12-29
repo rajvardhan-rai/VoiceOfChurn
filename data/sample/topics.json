@@ -1,0 +1,321 @@
+[
+  {
+    "topic_id": 8,
+    "topic_label": "Money / Email / Phone",
+    "top_terms": [
+      "money",
+      "email",
+      "phone",
+      "transaction",
+      "coinbase",
+      "information",
+      "funds",
+      "transfer"
+    ],
+    "count": 760,
+    "share_pct": 16.12,
+    "avg_sentiment": -0.5769,
+    "avg_escalation_risk": 0.43,
+    "churn_intent_rate_pct": 9.47,
+    "unfavorable_outcome_rate_pct": 2.89,
+    "recent_delta_pct": 1.83,
+    "top_product": "Money Transfer / Payments",
+    "representative_ids": [
+      "5934997",
+      "4302013",
+      "5235050",
+      "6603025",
+      "4057678"
+    ]
+  },
+  {
+    "topic_id": 1,
+    "topic_label": "Card / Credit / Payment",
+    "top_terms": [
+      "card",
+      "credit",
+      "payment",
+      "balance",
+      "charge",
+      "paid",
+      "fraud",
+      "service"
+    ],
+    "count": 646,
+    "share_pct": 13.7,
+    "avg_sentiment": -0.577,
+    "avg_escalation_risk": 0.4737,
+    "churn_intent_rate_pct": 11.15,
+    "unfavorable_outcome_rate_pct": 0.93,
+    "recent_delta_pct": -0.71,
+    "top_product": "Credit Card",
+    "representative_ids": [
+      "2393913",
+      "4095401",
+      "5257596",
+      "4085695",
+      "2357283"
+    ]
+  },
+  {
+    "topic_id": 6,
+    "topic_label": "Check / Funds / Money",
+    "top_terms": [
+      "check",
+      "funds",
+      "money",
+      "chase",
+      "deposit",
+      "america",
+      "closed",
+      "days"
+    ],
+    "count": 638,
+    "share_pct": 13.53,
+    "avg_sentiment": -0.5739,
+    "avg_escalation_risk": 0.4438,
+    "churn_intent_rate_pct": 13.64,
+    "unfavorable_outcome_rate_pct": 1.88,
+    "recent_delta_pct": -2.83,
+    "top_product": "Checking / Savings",
+    "representative_ids": [
+      "6602391",
+      "5936577",
+      "5202908",
+      "6616349",
+      "5359404"
+    ]
+  },
+  {
+    "topic_id": 0,
+    "topic_label": "Credit / Report / Information",
+    "top_terms": [
+      "credit",
+      "report",
+      "information",
+      "accounts",
+      "removed",
+      "inaccurate",
+      "score",
+      "days"
+    ],
+    "count": 508,
+    "share_pct": 10.77,
+    "avg_sentiment": -0.4528,
+    "avg_escalation_risk": 0.4151,
+    "churn_intent_rate_pct": 7.87,
+    "unfavorable_outcome_rate_pct": 1.77,
+    "recent_delta_pct": -4.43,
+    "top_product": "Credit Reporting",
+    "representative_ids": [
+      "1725575",
+      "2030898",
+      "1302053",
+      "2316818",
+      "3323133"
+    ]
+  },
+  {
+    "topic_id": 2,
+    "topic_label": "Debt / Credit / Collection",
+    "top_terms": [
+      "debt",
+      "credit",
+      "collection",
+      "information",
+      "report",
+      "consumer",
+      "validation",
+      "proof"
+    ],
+    "count": 463,
+    "share_pct": 9.82,
+    "avg_sentiment": -0.4972,
+    "avg_escalation_risk": 0.3813,
+    "churn_intent_rate_pct": 12.31,
+    "unfavorable_outcome_rate_pct": 3.89,
+    "recent_delta_pct": -0.32,
+    "top_product": "Debt Collection",
+    "representative_ids": [
+      "6660869",
+      "6659573",
+      "4315057",
+      "6620989",
+      "4093290"
+    ]
+  },
+  {
+    "topic_id": 4,
+    "topic_label": "Payment / Mortgage / Escrow",
+    "top_terms": [
+      "payment",
+      "mortgage",
+      "escrow",
+      "late",
+      "loan",
+      "paid",
+      "insurance",
+      "credit"
+    ],
+    "count": 446,
+    "share_pct": 9.46,
+    "avg_sentiment": -0.4746,
+    "avg_escalation_risk": 0.3662,
+    "churn_intent_rate_pct": 3.81,
+    "unfavorable_outcome_rate_pct": 2.91,
+    "recent_delta_pct": -0.1,
+    "top_product": "Mortgage",
+    "representative_ids": [
+      "4275602",
+      "3317496",
+      "6608920",
+      "6629198",
+      "3040749"
+    ]
+  },
+  {
+    "topic_id": 9,
+    "topic_label": "Credit / Information / Report",
+    "top_terms": [
+      "credit",
+      "information",
+      "report",
+      "accounts",
+      "identity",
+      "theft",
+      "consumer",
+      "fcra"
+    ],
+    "count": 422,
+    "share_pct": 8.95,
+    "avg_sentiment": -0.4476,
+    "avg_escalation_risk": 0.4587,
+    "churn_intent_rate_pct": 23.46,
+    "unfavorable_outcome_rate_pct": 2.61,
+    "recent_delta_pct": 4.31,
+    "top_product": "Credit Reporting",
+    "representative_ids": [
+      "4176681",
+      "5924743",
+      "5903271",
+      "6091644",
+      "3084013"
+    ]
+  },
+  {
+    "topic_id": 3,
+    "topic_label": "Loan / Mortgage / Home",
+    "top_terms": [
+      "loan",
+      "mortgage",
+      "home",
+      "modification",
+      "payments",
+      "documents",
+      "information",
+      "property"
+    ],
+    "count": 401,
+    "share_pct": 8.5,
+    "avg_sentiment": -0.5855,
+    "avg_escalation_risk": 0.395,
+    "churn_intent_rate_pct": 3.49,
+    "unfavorable_outcome_rate_pct": 2.74,
+    "recent_delta_pct": -1.76,
+    "top_product": "Mortgage",
+    "representative_ids": [
+      "1854992",
+      "4384639",
+      "2321753",
+      "2170688",
+      "3042129"
+    ]
+  },
+  {
+    "topic_id": 10,
+    "topic_label": "Wells / Fargo / Money",
+    "top_terms": [
+      "wells",
+      "fargo",
+      "money",
+      "mortgage",
+      "payment",
+      "loan",
+      "funds",
+      "check"
+    ],
+    "count": 195,
+    "share_pct": 4.14,
+    "avg_sentiment": -0.5327,
+    "avg_escalation_risk": 0.4108,
+    "churn_intent_rate_pct": 8.72,
+    "unfavorable_outcome_rate_pct": 5.64,
+    "recent_delta_pct": 1.48,
+    "top_product": "Checking / Savings",
+    "representative_ids": [
+      "2397824",
+      "6607277",
+      "6622552",
+      "6633234",
+      "3320160"
+    ]
+  },
+  {
+    "topic_id": 5,
+    "topic_label": "Paypal / Money / Email",
+    "top_terms": [
+      "paypal",
+      "money",
+      "email",
+      "funds",
+      "transaction",
+      "help",
+      "payment",
+      "days"
+    ],
+    "count": 153,
+    "share_pct": 3.24,
+    "avg_sentiment": -0.4304,
+    "avg_escalation_risk": 0.4553,
+    "churn_intent_rate_pct": 18.95,
+    "unfavorable_outcome_rate_pct": 0.0,
+    "recent_delta_pct": -0.9,
+    "top_product": "Money Transfer / Payments",
+    "representative_ids": [
+      "4388642",
+      "6671433",
+      "5095683",
+      "4207414",
+      "4288428"
+    ]
+  },
+  {
+    "topic_id": 7,
+    "topic_label": "Section / Consumer / Reporting",
+    "top_terms": [
+      "section",
+      "consumer",
+      "reporting",
+      "states",
+      "credit",
+      "agency",
+      "rights",
+      "privacy"
+    ],
+    "count": 83,
+    "share_pct": 1.76,
+    "avg_sentiment": -0.5433,
+    "avg_escalation_risk": 0.4095,
+    "churn_intent_rate_pct": 2.41,
+    "unfavorable_outcome_rate_pct": 1.2,
+    "recent_delta_pct": 3.43,
+    "top_product": "Credit Reporting",
+    "representative_ids": [
+      "6124807",
+      "5989265",
+      "5992398",
+      "5921446",
+      "5426190"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Raw/temporary data & local caches
+data/raw/
+data/processed/
+*.csv.gz
+.fastembed/
+
+# data/sample/ holds the single compact snapshot (~11 MB) committed
+# for zero-network Streamlit Cloud / Render cold starts.
+
+# Environment & IDE
+.env
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,134 @@
+[
+  {
+    "period": "2023-03",
+    "product": "Debt Collection",
+    "topic_label": "Credit / Report / Information",
+    "current_count": 15,
+    "baseline_mean": 1.55,
+    "baseline_std": 1.5,
+    "z_score": 8.96,
+    "pct_change": 866.7,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-02",
+    "product": "Credit Card",
+    "topic_label": "Check / Funds / Money",
+    "current_count": 9,
+    "baseline_mean": 0.65,
+    "baseline_std": 1.01,
+    "z_score": 8.28,
+    "pct_change": 835.1,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Debt Collection",
+    "topic_label": "Section / Consumer / Reporting",
+    "current_count": 8,
+    "baseline_mean": 0.12,
+    "baseline_std": 0.38,
+    "z_score": 7.88,
+    "pct_change": 787.9,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Credit Reporting",
+    "topic_label": "Credit / Information / Report",
+    "current_count": 39,
+    "baseline_mean": 3.72,
+    "baseline_std": 4.58,
+    "z_score": 7.7,
+    "pct_change": 947.2,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Credit Reporting",
+    "topic_label": "Section / Consumer / Reporting",
+    "current_count": 19,
+    "baseline_mean": 0.78,
+    "baseline_std": 2.44,
+    "z_score": 7.48,
+    "pct_change": 1822.4,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Debt Collection",
+    "topic_label": "Debt / Credit / Collection",
+    "current_count": 45,
+    "baseline_mean": 6.21,
+    "baseline_std": 6.35,
+    "z_score": 6.11,
+    "pct_change": 625.0,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Checking / Savings",
+    "topic_label": "Money / Email / Phone",
+    "current_count": 22,
+    "baseline_mean": 2.71,
+    "baseline_std": 3.39,
+    "z_score": 5.7,
+    "pct_change": 712.7,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-02",
+    "product": "Mortgage",
+    "topic_label": "Wells / Fargo / Money",
+    "current_count": 11,
+    "baseline_mean": 0.82,
+    "baseline_std": 1.82,
+    "z_score": 5.58,
+    "pct_change": 1017.5,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Checking / Savings",
+    "topic_label": "Check / Funds / Money",
+    "current_count": 40,
+    "baseline_mean": 6.93,
+    "baseline_std": 5.93,
+    "z_score": 5.58,
+    "pct_change": 477.1,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-03",
+    "product": "Credit Card",
+    "topic_label": "Card / Credit / Payment",
+    "current_count": 52,
+    "baseline_mean": 7.84,
+    "baseline_std": 8.05,
+    "z_score": 5.49,
+    "pct_change": 562.9,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-02",
+    "product": "Mortgage",
+    "topic_label": "Payment / Mortgage / Escrow",
+    "current_count": 28,
+    "baseline_mean": 4.46,
+    "baseline_std": 4.78,
+    "z_score": 4.93,
+    "pct_change": 528.3,
+    "severity": "HIGH"
+  },
+  {
+    "period": "2023-02",
+    "product": "Money Transfer / Payments",
+    "topic_label": "Money / Email / Phone",
+    "current_count": 37,
+    "baseline_mean": 5.46,
+    "baseline_std": 6.45,
+    "z_score": 4.89,
+    "pct_change": 578.1,
+    "severity": "HIGH"
+  }
+]

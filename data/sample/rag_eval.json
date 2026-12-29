@@ -1,0 +1,358 @@
+{
+  "dataset_name": "CFPB Consumer Complaints",
+  "embedding_backend": "fastembed:BAAI/bge-small-en-v1.5",
+  "n_corpus_docs": 4715,
+  "n_eval_queries": 24,
+  "modes": [
+    {
+      "mode": "bm25",
+      "n_queries": 24,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "hit_at_10": 1.0,
+      "recall_at_5": 0.6917,
+      "recall_at_10": 0.6333,
+      "mrr": 0.8264,
+      "ndcg_at_5": 0.697,
+      "ndcg_at_10": 0.6557,
+      "avg_latency_ms": 120.75,
+      "p95_latency_ms": 145.07
+    },
+    {
+      "mode": "dense",
+      "n_queries": 24,
+      "hit_at_3": 0.8333,
+      "hit_at_5": 0.9167,
+      "hit_at_10": 0.9167,
+      "recall_at_5": 0.575,
+      "recall_at_10": 0.6208,
+      "mrr": 0.6715,
+      "ndcg_at_5": 0.563,
+      "ndcg_at_10": 0.6,
+      "avg_latency_ms": 116.12,
+      "p95_latency_ms": 142.0
+    },
+    {
+      "mode": "hybrid",
+      "n_queries": 24,
+      "hit_at_3": 0.875,
+      "hit_at_5": 0.9583,
+      "hit_at_10": 1.0,
+      "recall_at_5": 0.675,
+      "recall_at_10": 0.6833,
+      "mrr": 0.8108,
+      "ndcg_at_5": 0.6782,
+      "ndcg_at_10": 0.6821,
+      "avg_latency_ms": 149.84,
+      "p95_latency_ms": 163.96
+    }
+  ],
+  "significance_tests": [
+    {
+      "metric": "mrr",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "bm25",
+      "mean_delta": -0.0156,
+      "ci_lower": -0.1667,
+      "ci_upper": 0.132,
+      "p_value": 0.842,
+      "is_significant": false
+    },
+    {
+      "metric": "ndcg_at_5",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "bm25",
+      "mean_delta": -0.0188,
+      "ci_lower": -0.1115,
+      "ci_upper": 0.0788,
+      "p_value": 0.6695,
+      "is_significant": false
+    },
+    {
+      "metric": "recall_at_5",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "bm25",
+      "mean_delta": -0.0167,
+      "ci_lower": -0.0917,
+      "ci_upper": 0.0667,
+      "p_value": 0.6645,
+      "is_significant": false
+    },
+    {
+      "metric": "mrr",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "dense",
+      "mean_delta": 0.1392,
+      "ci_lower": 0.0138,
+      "ci_upper": 0.2639,
+      "p_value": 0.0195,
+      "is_significant": true
+    },
+    {
+      "metric": "ndcg_at_5",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "dense",
+      "mean_delta": 0.1152,
+      "ci_lower": 0.0349,
+      "ci_upper": 0.1978,
+      "p_value": 0.003,
+      "is_significant": true
+    },
+    {
+      "metric": "recall_at_5",
+      "candidate_mode": "hybrid",
+      "baseline_mode": "dense",
+      "mean_delta": 0.1,
+      "ci_lower": 0.0167,
+      "ci_upper": 0.1833,
+      "p_value": 0.0125,
+      "is_significant": true
+    }
+  ],
+  "citation_audit_pass_rate": 1.0,
+  "avg_citation_precision": 1.0,
+  "avg_numeric_grounding_rate": 1.0,
+  "avg_faithfulness_proxy": 0.593,
+  "per_query_results": [
+    {
+      "query_id": "Q01",
+      "category": "exact_product",
+      "question": "unauthorized charges and fraud disputes on credit cards",
+      "n_relevant": 123,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.83,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 149.66
+    },
+    {
+      "query_id": "Q02",
+      "category": "paraphrase",
+      "question": "cardholder billed for fees they never agreed to",
+      "n_relevant": 209,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.684,
+      "hybrid_recall_5": 0.6,
+      "latency_ms": 164.0
+    },
+    {
+      "query_id": "Q03",
+      "category": "exact_product",
+      "question": "credit card account suddenly closed or restricted without warning",
+      "n_relevant": 83,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.509,
+      "hybrid_recall_5": 0.4,
+      "latency_ms": 140.93
+    },
+    {
+      "query_id": "Q04",
+      "category": "paraphrase",
+      "question": "bank froze checking account and blocked access to my paycheck",
+      "n_relevant": 165,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.83,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 161.3
+    },
+    {
+      "query_id": "Q05",
+      "category": "exact_product",
+      "question": "overdraft fees charged repeatedly on checking account",
+      "n_relevant": 138,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 1.0,
+      "hybrid_recall_5": 1.0,
+      "latency_ms": 143.14
+    },
+    {
+      "query_id": "Q06",
+      "category": "paraphrase",
+      "question": "missing direct deposit or delayed mobile check availability",
+      "n_relevant": 219,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 1.0,
+      "hybrid_recall_5": 1.0,
+      "latency_ms": 134.98
+    },
+    {
+      "query_id": "Q07",
+      "category": "exact_product",
+      "question": "zelle scam or unauthorized peer to peer money transfer",
+      "n_relevant": 159,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.83,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 137.99
+    },
+    {
+      "query_id": "Q08",
+      "category": "paraphrase",
+      "question": "sent funds digitally and recipient never received the payment",
+      "n_relevant": 216,
+      "hybrid_mrr": 0.333,
+      "hybrid_ndcg_5": 0.316,
+      "hybrid_recall_5": 0.4,
+      "latency_ms": 141.91
+    },
+    {
+      "query_id": "Q09",
+      "category": "exact_product",
+      "question": "account locked on paypal venmo or cash app with funds held",
+      "n_relevant": 48,
+      "hybrid_mrr": 0.125,
+      "hybrid_ndcg_5": 0.0,
+      "hybrid_recall_5": 0.0,
+      "latency_ms": 148.05
+    },
+    {
+      "query_id": "Q10",
+      "category": "exact_product",
+      "question": "debt collector calling repeatedly and harassing me at work",
+      "n_relevant": 186,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.854,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 142.18
+    },
+    {
+      "query_id": "Q11",
+      "category": "paraphrase",
+      "question": "being pursued for an old debt that is not mine or already paid",
+      "n_relevant": 278,
+      "hybrid_mrr": 0.5,
+      "hybrid_ndcg_5": 0.53,
+      "hybrid_recall_5": 0.6,
+      "latency_ms": 156.23
+    },
+    {
+      "query_id": "Q12",
+      "category": "exact_product",
+      "question": "threatened with lawsuit or garnishment by collection agency",
+      "n_relevant": 57,
+      "hybrid_mrr": 0.5,
+      "hybrid_ndcg_5": 0.661,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 146.77
+    },
+    {
+      "query_id": "Q13",
+      "category": "exact_product",
+      "question": "mortgage escrow shortage payment jumped unexpectedly",
+      "n_relevant": 213,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 1.0,
+      "hybrid_recall_5": 1.0,
+      "latency_ms": 138.93
+    },
+    {
+      "query_id": "Q14",
+      "category": "paraphrase",
+      "question": "struggling to get loan modification or avoid foreclosure",
+      "n_relevant": 89,
+      "hybrid_mrr": 0.25,
+      "hybrid_ndcg_5": 0.277,
+      "hybrid_recall_5": 0.4,
+      "latency_ms": 149.63
+    },
+    {
+      "query_id": "Q15",
+      "category": "exact_product",
+      "question": "incorrect information and errors on credit report",
+      "n_relevant": 108,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.616,
+      "hybrid_recall_5": 0.6,
+      "latency_ms": 148.56
+    },
+    {
+      "query_id": "Q16",
+      "category": "paraphrase",
+      "question": "credit bureau failed to investigate my dispute after 30 days",
+      "n_relevant": 161,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 1.0,
+      "hybrid_recall_5": 1.0,
+      "latency_ms": 138.24
+    },
+    {
+      "query_id": "Q17",
+      "category": "exact_product",
+      "question": "unauthorized hard inquiry or identity theft on credit file",
+      "n_relevant": 102,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.854,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 138.86
+    },
+    {
+      "query_id": "Q18",
+      "category": "cross_product",
+      "question": "switching banks or closing account due to terrible customer service",
+      "n_relevant": 465,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.655,
+      "hybrid_recall_5": 0.6,
+      "latency_ms": 180.62
+    },
+    {
+      "query_id": "Q19",
+      "category": "cross_product",
+      "question": "filing complaint with attorney general or regulator over unresolved dispute",
+      "n_relevant": 252,
+      "hybrid_mrr": 0.5,
+      "hybrid_ndcg_5": 0.53,
+      "hybrid_recall_5": 0.6,
+      "latency_ms": 154.34
+    },
+    {
+      "query_id": "Q20",
+      "category": "cross_product",
+      "question": "provisional credit denied during fraud claim investigation",
+      "n_relevant": 110,
+      "hybrid_mrr": 0.25,
+      "hybrid_ndcg_5": 0.146,
+      "hybrid_recall_5": 0.2,
+      "latency_ms": 154.42
+    },
+    {
+      "query_id": "Q21",
+      "category": "paraphrase",
+      "question": "stolen identity used to open fraudulent accounts in my name",
+      "n_relevant": 240,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 1.0,
+      "hybrid_recall_5": 1.0,
+      "latency_ms": 163.76
+    },
+    {
+      "query_id": "Q22",
+      "category": "exact_product",
+      "question": "credit card rewards points or cash back promised but not honored",
+      "n_relevant": 50,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.83,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 152.25
+    },
+    {
+      "query_id": "Q23",
+      "category": "paraphrase",
+      "question": "wire transfer delayed or funds lost between financial institutions",
+      "n_relevant": 45,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.854,
+      "hybrid_recall_5": 0.8,
+      "latency_ms": 149.2
+    },
+    {
+      "query_id": "Q24",
+      "category": "exact_product",
+      "question": "mortgage servicer misapplied monthly payment or charged late fees",
+      "n_relevant": 301,
+      "hybrid_mrr": 1.0,
+      "hybrid_ndcg_5": 0.47,
+      "hybrid_recall_5": 0.4,
+      "latency_ms": 160.22
+    }
+  ]
+}

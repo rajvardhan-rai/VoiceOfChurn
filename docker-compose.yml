@@ -1,0 +1,49 @@
+services:
+  api:
+    image: voiceofchurn:latest
+    build: .
+    restart: unless-stopped
+    command: uvicorn voiceofchurn.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - VOICEOFCHURN_LLM_PROVIDER=${VOICEOFCHURN_LLM_PROVIDER:-auto}
+      - VOICEOFCHURN_EMBEDDING_BACKEND=${VOICEOFCHURN_EMBEDDING_BACKEND:-auto}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-flash-lite-latest}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  ui:
+    image: voiceofchurn:latest
+    build: .
+    restart: unless-stopped
+    command: streamlit run streamlit_app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true
+    ports:
+      - "8501:8501"
+    environment:
+      - VOICEOFCHURN_API_URL=http://api:8000
+      - VOICEOFCHURN_LLM_PROVIDER=${VOICEOFCHURN_LLM_PROVIDER:-auto}
+      - VOICEOFCHURN_EMBEDDING_BACKEND=${VOICEOFCHURN_EMBEDDING_BACKEND:-auto}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-flash-lite-latest}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/_stcore/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s

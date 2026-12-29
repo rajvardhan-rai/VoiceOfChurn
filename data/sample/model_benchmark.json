@@ -1,0 +1,145 @@
+{
+  "model_name": "TF-IDF (1-2 gram) + L2 LogisticRegression",
+  "target_definition": "relief_granted (monetary or non-monetary relief vs explanation only)",
+  "n_train": 3677,
+  "n_test": 1038,
+  "positive_rate": 0.204,
+  "roc_auc": 0.704,
+  "pr_auc": 0.3538,
+  "brier_score": 0.1496,
+  "calibration_slope_hint": "Well calibrated (mean bin gap < 4 pp)",
+  "top_positive_features": [
+    [
+      "paypal",
+      3.013
+    ],
+    [
+      "fee",
+      1.868
+    ],
+    [
+      "card",
+      1.787
+    ],
+    [
+      "credit",
+      1.747
+    ],
+    [
+      "venmo",
+      1.732
+    ],
+    [
+      "credit card",
+      1.668
+    ],
+    [
+      "charged",
+      1.664
+    ],
+    [
+      "use",
+      1.451
+    ],
+    [
+      "transunion",
+      1.257
+    ],
+    [
+      "23",
+      1.242
+    ],
+    [
+      "boa",
+      1.234
+    ],
+    [
+      "bank america",
+      1.228
+    ]
+  ],
+  "top_negative_features": [
+    [
+      "mortgage",
+      -2.749
+    ],
+    [
+      "company",
+      -1.48
+    ],
+    [
+      "chime",
+      -1.176
+    ],
+    [
+      "collection",
+      -1.163
+    ],
+    [
+      "payments",
+      -1.117
+    ],
+    [
+      "debt",
+      -1.006
+    ],
+    [
+      "equifax",
+      -0.988
+    ],
+    [
+      "job",
+      -0.979
+    ],
+    [
+      "escrow",
+      -0.977
+    ],
+    [
+      "contacting",
+      -0.963
+    ],
+    [
+      "app",
+      -0.959
+    ],
+    [
+      "home",
+      -0.933
+    ]
+  ],
+  "calibration_curve": [
+    {
+      "mean_predicted": 0.0728,
+      "fraction_positive": 0.0462
+    },
+    {
+      "mean_predicted": 0.1099,
+      "fraction_positive": 0.0923
+    },
+    {
+      "mean_predicted": 0.1401,
+      "fraction_positive": 0.1318
+    },
+    {
+      "mean_predicted": 0.1687,
+      "fraction_positive": 0.1615
+    },
+    {
+      "mean_predicted": 0.2057,
+      "fraction_positive": 0.2077
+    },
+    {
+      "mean_predicted": 0.2445,
+      "fraction_positive": 0.2713
+    },
+    {
+      "mean_predicted": 0.2969,
+      "fraction_positive": 0.3154
+    },
+    {
+      "mean_predicted": 0.4059,
+      "fraction_positive": 0.4077
+    }
+  ]
+}

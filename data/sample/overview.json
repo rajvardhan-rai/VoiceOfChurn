@@ -1,0 +1,115 @@
+{
+  "dataset_name": "CFPB Consumer Complaints",
+  "total_complaints": 4715,
+  "date_min": "2015-03-19",
+  "date_max": "2023-03-11",
+  "unique_products": 6,
+  "unique_companies": 611,
+  "avg_sentiment": -0.5276,
+  "avg_escalation_risk": 0.4247,
+  "churn_intent_rate_pct": 10.73,
+  "unfavorable_outcome_rate_pct": 2.42,
+  "n_topics": 11,
+  "silhouette_score": 0.1509,
+  "active_spikes": 12,
+  "top_products": [
+    {
+      "product": "Checking / Savings",
+      "count": 800,
+      "avg_escalation_risk": 0.4495,
+      "churn_intent_rate_pct": 12.62
+    },
+    {
+      "product": "Credit Card",
+      "count": 800,
+      "avg_escalation_risk": 0.4722,
+      "churn_intent_rate_pct": 12.25
+    },
+    {
+      "product": "Credit Reporting",
+      "count": 800,
+      "avg_escalation_risk": 0.4367,
+      "churn_intent_rate_pct": 12.5
+    },
+    {
+      "product": "Debt Collection",
+      "count": 800,
+      "avg_escalation_risk": 0.3858,
+      "churn_intent_rate_pct": 12.5
+    },
+    {
+      "product": "Mortgage",
+      "count": 800,
+      "avg_escalation_risk": 0.376,
+      "churn_intent_rate_pct": 3.62
+    },
+    {
+      "product": "Money Transfer / Payments",
+      "count": 715,
+      "avg_escalation_risk": 0.4283,
+      "churn_intent_rate_pct": 10.91
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "WELLS FARGO & COMPANY",
+      "count": 270,
+      "avg_escalation_risk": 0.4103,
+      "churn_intent_rate_pct": 8.52
+    },
+    {
+      "company": "JPMORGAN CHASE & CO.",
+      "count": 257,
+      "avg_escalation_risk": 0.4527,
+      "churn_intent_rate_pct": 12.45
+    },
+    {
+      "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "count": 254,
+      "avg_escalation_risk": 0.4758,
+      "churn_intent_rate_pct": 11.81
+    },
+    {
+      "company": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "count": 247,
+      "avg_escalation_risk": 0.4515,
+      "churn_intent_rate_pct": 13.36
+    },
+    {
+      "company": "EQUIFAX, INC.",
+      "count": 236,
+      "avg_escalation_risk": 0.4271,
+      "churn_intent_rate_pct": 17.8
+    },
+    {
+      "company": "Experian Information Solutions Inc.",
+      "count": 231,
+      "avg_escalation_risk": 0.4444,
+      "churn_intent_rate_pct": 11.26
+    },
+    {
+      "company": "Paypal Holdings, Inc",
+      "count": 196,
+      "avg_escalation_risk": 0.4604,
+      "churn_intent_rate_pct": 18.37
+    },
+    {
+      "company": "CITIBANK, N.A.",
+      "count": 188,
+      "avg_escalation_risk": 0.4621,
+      "churn_intent_rate_pct": 13.83
+    },
+    {
+      "company": "CAPITAL ONE FINANCIAL CORPORATION",
+      "count": 154,
+      "avg_escalation_risk": 0.4524,
+      "churn_intent_rate_pct": 9.09
+    },
+    {
+      "company": "SYNCHRONY FINANCIAL",
+      "count": 105,
+      "avg_escalation_risk": 0.4437,
+      "churn_intent_rate_pct": 4.76
+    }
+  ]
+}
