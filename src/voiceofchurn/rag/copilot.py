@@ -148,7 +148,7 @@ def _build_llm_prompt(
         "Answer the analyst question ONLY using the canonical DuckDB SQL stats and retrieved CFPB complaints below.\n"
         "STRICT RULES:\n"
         "1. Every complaint citation MUST use exact format [CFPB-<id>] from the retrieved list. Never invent IDs.\n"
-        "2. Every number/percentage MUST match the canonical stats or retrieved metadata exactly (no rounding leaps, no invented numbers).\n"
+        "2. Copy every number/percentage verbatim from CANONICAL_SQL_STATS or RETRIEVED_EVIDENCE (never compute derived averages or invent numbers).\n"
         "3. Return ONLY valid JSON with keys: headline, executive_summary, key_drivers (list of 3-4 concise strings with [CFPB-id] citations), "
         "recommended_actions (list of 3 concise strings), limitations (string), cited_complaint_ids (list of raw IDs without prefix).\n"
         f"{repair_note}\n"

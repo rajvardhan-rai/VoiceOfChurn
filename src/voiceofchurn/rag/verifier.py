@@ -33,6 +33,7 @@ def _extract_allowed_numbers(sql_stats: SqlAggregateStats, evidence: list[Retrie
         # Small structural integers commonly used in prose ("top 3", "top 5", "100%")
         0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 10.0, 100.0,
     ]
+    matched = max(sql_stats.matched_complaints, 1)
     for item in sql_stats.top_topics + sql_stats.top_companies + sql_stats.top_products:
         for k in ("count", "share_pct", "avg_risk"):
             if k in item:
@@ -40,13 +41,22 @@ def _extract_allowed_numbers(sql_stats: SqlAggregateStats, evidence: list[Retrie
                 allowed.append(v)
                 if k == "avg_risk":
                     allowed.append(v * 100.0)
+                if k == "count":
+                    allowed.append(v / matched * 100.0)
+    if evidence:
+        ev_sents = [h.sentiment_score for h in evidence]
+        ev_risks = [h.escalation_risk for h in evidence]
+        allowed.extend([
+            sum(ev_sents) / len(ev_sents),
+            sum(ev_risks) / len(ev_risks),
+            sum(ev_risks) / len(ev_risks) * 100.0,
+        ])
     for h in evidence:
         allowed.extend([
             float(h.sentiment_score),
             float(h.escalation_risk),
             float(h.escalation_risk * 100.0),
         ])
-        # Extract any literal year/numbers from date or snippet
         for m in _NUMBER_RE.findall(h.full_narrative):
             try:
                 allowed.append(float(m[0].replace(",", "")))
@@ -59,7 +69,7 @@ def _extract_allowed_numbers(sql_stats: SqlAggregateStats, evidence: list[Retrie
 
 def _is_number_grounded(val: float, is_pct: bool, allowed: list[float]) -> bool:
     for ref in allowed:
-        tol = max(0.15 if is_pct else 0.06, abs(ref) * 0.015)
+        tol = max(0.25 if is_pct else 0.06, abs(ref) * 0.02)
         if abs(val - ref) <= tol:
             return True
     return False

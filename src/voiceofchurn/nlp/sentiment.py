@@ -239,6 +239,7 @@ def enrich_sentiment_and_risk(
                             max_df=0.85,
                             sublinear_tf=True,
                             stop_words="english",
+                            token_pattern=r"(?u)\b[a-zA-Z]{2,}\b",
                         ),
                     ),
                     (

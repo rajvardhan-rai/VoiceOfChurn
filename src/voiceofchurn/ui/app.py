@@ -227,6 +227,14 @@ def main() -> None:
                 avg_sentiment=comp_df["avg_sentiment"].round(3),
                 avg_escalation_risk=(comp_df["avg_escalation_risk"] * 100).round(1),
                 churn_intent_pct=comp_df["churn_intent_pct"].round(1),
+            ).rename(
+                columns={
+                    "company": "Company",
+                    "complaints": "Complaints",
+                    "avg_sentiment": "Avg Sentiment",
+                    "avg_escalation_risk": "Avg Risk (%)",
+                    "churn_intent_pct": "Churn Intent (%)",
+                }
             ),
             use_container_width=True,
             hide_index=True,
@@ -262,6 +270,11 @@ def main() -> None:
                     x="umap_x",
                     y="umap_y",
                     color="topic_label",
+                    labels={
+                        "umap_x": "SVD Component 1",
+                        "umap_y": "SVD Component 2",
+                        "topic_label": "Topic",
+                    },
                     hover_data=["complaint_id", "product", "company", "escalation_risk", "churn_intent"],
                     opacity=0.65,
                 )
@@ -270,7 +283,22 @@ def main() -> None:
         with col_tbl:
             st.markdown("**Topic Summary Table**")
             show_cols = ["topic_label", "count", "share_pct", "avg_escalation_risk", "churn_intent_rate_pct", "recent_delta_pct", "top_product"]
-            st.dataframe(t_df[show_cols], use_container_width=True, hide_index=True, height=390)
+            st.dataframe(
+                t_df[show_cols].rename(
+                    columns={
+                        "topic_label": "Topic",
+                        "count": "Complaints",
+                        "share_pct": "Share (%)",
+                        "avg_escalation_risk": "Avg Risk",
+                        "churn_intent_rate_pct": "Churn Intent (%)",
+                        "recent_delta_pct": "Recent Δ (pp)",
+                        "top_product": "Top Product",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+                height=390,
+            )
 
     # ---------------- TAB 3: MODEL & SPIKES ----------------
     with tabs[2]:
@@ -294,8 +322,9 @@ def main() -> None:
                     fig_c.update_layout(title="Reliability Diagram (Holdout)", xaxis_title="Mean Predicted Probability", yaxis_title="Observed Positive Rate", height=320)
                     st.plotly_chart(fig_c, use_container_width=True)
             with c_feat:
-                pos_df = pd.DataFrame(bm.top_positive_features, columns=["term", "coef"]).sort_values("coef")
-                fig_f = px.bar(pos_df, x="coef", y="term", orientation="h", title="Top Positive Predictive Terms", color_discrete_sequence=["#dc2626"])
+                pos_df = pd.DataFrame(bm.top_positive_features, columns=["term", "coef"])
+                pos_df = pos_df[~pos_df["term"].astype(str).str.replace(" ", "", regex=False).str.isdigit()].sort_values("coef")
+                fig_f = px.bar(pos_df, x="coef", y="term", orientation="h", title="Top Positive Predictive Terms", color_discrete_sequence=["#dc2626"], labels={"coef": "Log-Odds Weight", "term": ""})
                 fig_f.update_layout(height=320, margin=dict(l=10, r=10, t=40, b=20))
                 st.plotly_chart(fig_f, use_container_width=True)
         else:
@@ -304,7 +333,19 @@ def main() -> None:
         st.divider()
         st.subheader("Emerging Issue Spikes (Rolling Baseline Z-Score)")
         if bundle.spikes:
-            sp_df = pd.DataFrame([s.model_dump() for s in bundle.spikes])
+            sp_df = pd.DataFrame([s.model_dump() for s in bundle.spikes]).rename(
+                columns={
+                    "period": "Month",
+                    "product": "Product",
+                    "topic_label": "Topic",
+                    "current_count": "Current",
+                    "baseline_mean": "Baseline Mean",
+                    "baseline_std": "Baseline Std",
+                    "z_score": "Z-Score",
+                    "pct_change": "Change (%)",
+                    "severity": "Severity",
+                }
+            )
             st.dataframe(sp_df, use_container_width=True, hide_index=True)
         else:
             st.info("No significant monthly spikes exceeded threshold.")
@@ -321,7 +362,7 @@ def main() -> None:
             "Which Credit Reporting errors cause consumers to threaten legal or regulatory action?",
             "What top issues are driving debt collection harassment complaints?",
         ]
-        selected_preset = st.selectbox("Try an analyst question:", ["Custom question..."] + sample_prompts)
+        selected_preset = st.selectbox("Try an analyst question:", ["Custom question..."] + sample_prompts, index=1)
         default_q = "" if selected_preset == "Custom question..." else selected_preset
         question = st.text_input("Ask a question about customer complaints & churn:", value=default_q, placeholder="e.g. Why are customers closing checking accounts?")
 
@@ -330,22 +371,25 @@ def main() -> None:
         top_k = fc2.slider("Evidence Tickets (k)", 3, 12, 6)
         auto_route = fc3.checkbox("Auto-route SQL filters from question", value=True)
 
-        if st.button("Analyze with Grounded RAG", type="primary", use_container_width=False) and question.strip():
-            eff_filters = RagFilters(
-                product=None if sel_product == "All" else sel_product,
-                min_escalation_risk=sel_min_risk,
-                churn_intent_only=sel_churn_only,
-            )
-            with st.spinner("Running DuckDB SQL aggregation + Hybrid RRF retrieval + grounding audit..."):
-                ans = answer_question(
-                    store=store,
-                    question=question.strip(),
-                    top_k=top_k,
-                    mode=mode,
-                    filters=eff_filters,
-                    auto_route_filters=auto_route,
+        if st.button("Analyze with Grounded RAG", type="primary", use_container_width=False):
+            if not question.strip():
+                st.warning("Enter a question or pick one of the preset analyst prompts above.")
+            else:
+                eff_filters = RagFilters(
+                    product=None if sel_product == "All" else sel_product,
+                    min_escalation_risk=sel_min_risk,
+                    churn_intent_only=sel_churn_only,
                 )
-            st.session_state["last_rag_answer"] = ans
+                with st.spinner("Running DuckDB SQL aggregation + Hybrid RRF retrieval + grounding audit..."):
+                    ans = answer_question(
+                        store=store,
+                        question=question.strip(),
+                        top_k=top_k,
+                        mode=mode,
+                        filters=eff_filters,
+                        auto_route_filters=auto_route,
+                    )
+                st.session_state["last_rag_answer"] = ans
 
         ans = st.session_state.get("last_rag_answer")
         if ans is not None:
@@ -407,7 +451,11 @@ def main() -> None:
             e2.metric("Citation Audit Pass", f"{ev.citation_audit_pass_rate * 100:.0f}%")
             e3.metric("Numeric Grounding", f"{ev.avg_numeric_grounding_rate * 100:.1f}%")
             e4.metric("Faithfulness Proxy", f"{ev.avg_faithfulness_proxy * 100:.1f}%")
-            st.caption(f"Dense backend: `{ev.embedding_backend}`")
+            st.caption(
+                f"Benchmark dense backend: `{ev.embedding_backend}` · "
+                f"Active live search backend: `{store.backend_name}` "
+                "(lightweight LSA fallback is used on free-tier cloud hosts to stay within RAM limits)."
+            )
 
             ev_df = pd.DataFrame([m.model_dump() for m in ev.modes])
             long_df = ev_df.melt(
@@ -426,13 +474,62 @@ def main() -> None:
             st.plotly_chart(fig_ev, use_container_width=True)
 
             st.markdown("**Mode Summary Table**")
-            st.dataframe(ev_df, use_container_width=True, hide_index=True)
+            st.dataframe(
+                ev_df.rename(
+                    columns={
+                        "mode": "Mode",
+                        "n_queries": "Queries",
+                        "hit_at_3": "Hit@3",
+                        "hit_at_5": "Hit@5",
+                        "hit_at_10": "Hit@10",
+                        "recall_at_5": "Recall@5",
+                        "recall_at_10": "Recall@10",
+                        "mrr": "MRR",
+                        "ndcg_at_5": "nDCG@5",
+                        "ndcg_at_10": "nDCG@10",
+                        "avg_latency_ms": "Avg ms",
+                        "p95_latency_ms": "p95 ms",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
 
             st.markdown("**Paired Bootstrap Significance Tests (`hybrid` vs baselines)**")
-            st.dataframe(pd.DataFrame([s.model_dump() for s in ev.significance_tests]), use_container_width=True, hide_index=True)
+            st.dataframe(
+                pd.DataFrame([s.model_dump() for s in ev.significance_tests]).rename(
+                    columns={
+                        "metric": "Metric",
+                        "candidate_mode": "Candidate",
+                        "baseline_mode": "Baseline",
+                        "mean_delta": "Mean Δ",
+                        "ci_lower": "95% CI Low",
+                        "ci_upper": "95% CI High",
+                        "p_value": "p-value",
+                        "is_significant": "Significant",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
 
             with st.expander("Per-Query Hybrid Results"):
-                st.dataframe(pd.DataFrame(ev.per_query_results), use_container_width=True, hide_index=True)
+                st.dataframe(
+                    pd.DataFrame(ev.per_query_results).rename(
+                        columns={
+                            "query_id": "Query ID",
+                            "category": "Category",
+                            "question": "Question",
+                            "n_relevant": "Relevant Docs",
+                            "hybrid_mrr": "Hybrid MRR",
+                            "hybrid_ndcg_5": "Hybrid nDCG@5",
+                            "hybrid_recall_5": "Hybrid Recall@5",
+                            "latency_ms": "Latency (ms)",
+                        }
+                    ),
+                    use_container_width=True,
+                    hide_index=True,
+                )
         else:
             st.info("No precomputed evaluation report loaded yet. Click the button above to run it.")
 
