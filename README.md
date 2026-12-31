@@ -66,6 +66,8 @@ Dense backend: **`fastembed:BAAI/bge-small-en-v1.5`** (quantized ONNX, no PyTorc
 - **Numeric Grounding Rate:** **`100.0%`** (every signed number/percentage verified against canonical DuckDB stats)
 - **Extractive Faithfulness Proxy:** **`59.3%`** (measures lexical overlap between LLM prose and retrieved narratives/metadata)
 
+> **Retrieval Evaluation Caveat:** The retrieval benchmark contains only **24 metadata-grounded queries**, many of which share lexical cues with the complaint narratives. That makes the test set small and potentially too easy (favoring BM25 keyword matching and limiting statistical power), so results should be treated as a directional sanity check rather than a definitive ranking of retrieval methods.
+>
 > **Honest Sampling Caveat:** Because the 6 HF shards capture uneven historical snapshots with gaps between shards, raw-count monthly spike alerts in `spikes.json` are sensitive to shard density (e.g., `2023-02` / `2023-03` sit inside denser windows). For continuous production feeds, switch spike detection to uniform monthly windows or topic-share deltas.
 
 ---
